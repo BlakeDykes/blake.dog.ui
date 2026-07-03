@@ -47,7 +47,7 @@ export const Slots: StoryObj = {
           <Button>Confirm</Button>
         </Row>
 
-        <Row label='slotProps={{ text: { shadow: "outline", tone: "accent" } }}'>
+        <Row label='slotProps={{ text: { shadow: "outline"} }}'>
           <Button slotProps={{ text: { shadow: "outline" } }}>Forwarded</Button>
         </Row>
 
