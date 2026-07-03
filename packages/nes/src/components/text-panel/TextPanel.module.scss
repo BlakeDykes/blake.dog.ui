@@ -1,0 +1,31 @@
+.textPanel {
+  // Blocky bitmap caret, drawn as its own element so it never collides with the
+  // panel skin's pixel-corner border pseudo-elements. Hidden unless the panel
+  // is actively revealing (`[data-typing]`).
+  [data-typewriter-caret] {
+    display: none;
+    width: var(--space-2);
+    height: var(--text-size-small);
+    margin-left: var(--space-1);
+    background: var(--color-accent-primary);
+    vertical-align: text-bottom;
+    image-rendering: pixelated;
+  }
+
+  &[data-typing] [data-typewriter-caret] {
+    display: inline-block;
+    animation: nes-caret-blink 1s steps(1, end) infinite;
+  }
+}
+
+@keyframes nes-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textPanel[data-typing] [data-typewriter-caret] {
+    animation: none;
+  }
+}

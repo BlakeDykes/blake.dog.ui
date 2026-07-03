@@ -1,0 +1,165 @@
+import type { CSSProperties, ElementType, Ref } from "react";
+import { useImperativeHandle } from "react";
+import { Panel, type PanelProps, type PanelSurface } from "@/components/panel";
+import { Text, type TextProps } from "@/components/text";
+import {
+  useTypewriter,
+  type TypewriterContent,
+  type TypewriterSpeed,
+} from "@/hooks";
+import { resolveSlot } from "@/utils/slots";
+
+/** Imperative controls exposed via `controllerRef`. */
+export interface TextPanelHandle {
+  /** Reveal the full content immediately. */
+  skip: () => void;
+  /** Clear and replay the reveal from the start. */
+  restart: () => void;
+}
+
+export interface TextPanelSlots {
+  /** Component rendered for the surface. Defaults to `Panel`. */
+  panel?: ElementType;
+  /** Component rendered for the revealed copy. Defaults to `Text`. */
+  text?: ElementType;
+}
+
+export interface TextPanelSlotProps {
+  /** Props forwarded to the surface slot (default `Panel`). */
+  panel?: PanelProps;
+  /** Props forwarded to the copy slot (default `Text`). */
+  text?: TextProps;
+}
+
+export interface TextPanelProps {
+  /** String, array of strings, or `TypewriterSegment`s to reveal. */
+  content: TypewriterContent;
+  /** Reveal speed preset or characters-per-second. */
+  speed?: TypewriterSpeed;
+  /**
+   * Reveal the full content immediately with no animation. Overrides `speed`
+   * (wired to the hook's `"instant"` speed). Defaults to `false`.
+   */
+  instant?: boolean;
+  /** Begin revealing on mount. Defaults to `true`. */
+  autoStart?: boolean;
+  /** Extra pause after punctuation, in ms; `false` to disable. */
+  punctuationDelay?: number | false;
+  /** Fires once the full content is revealed (or `skip` is called). */
+  onComplete?: () => void;
+  /** Render a caret after the copy while typing. Defaults to `false`. */
+  caret?: boolean;
+  /** Surface variant forwarded to the panel slot. */
+  surface?: PanelSurface;
+  /**
+   * Panel width. Defaults to `"100%"`; the panel always fills at least its
+   * parent's width (`min-width: 100%`) and never grows with the copy.
+   */
+  width?: CSSProperties["width"];
+  /**
+   * Fixed panel height — the vertical room the copy grows into. Defaults to
+   * `"8rem"`. The panel does not grow with the copy; once it overflows, the
+   * text viewport scrolls (`overflow-y: scroll`).
+   */
+  height?: CSSProperties["height"];
+  /** Inline style merged onto the panel frame (overrides width/height). */
+  style?: CSSProperties;
+  /** Ref receiving the imperative `skip`/`restart` controls. */
+  controllerRef?: Ref<TextPanelHandle>;
+  className?: string;
+  /** Polymorphic render for the panel slot. */
+  render?: PanelProps["render"];
+  /** Ref forwarded to the panel DOM node. */
+  ref?: PanelProps["ref"];
+  /** Override a slot's component (panel/text). */
+  slots?: TextPanelSlots;
+  /** Forward props to a slot's component. */
+  slotProps?: TextPanelSlotProps;
+}
+
+/**
+ * Headless typewriter panel. Composes {@link Panel} + {@link Text} with the
+ * `useTypewriter` hook: content is revealed character-by-character inside the
+ * surface. The panel is a fixed box that fills its parent's width
+ * (`min-width: 100%`) with a fixed `height` (default `8rem`); it never grows
+ * with the copy. An inner viewport wraps the copy on x and scrolls it on y, so
+ * the frame's decorative overlays stay pinned. Carries no visuals — an
+ * identity package skins the panel, copy, and caret. `data-typing` is present
+ * on the panel while revealing (drives the caret); `skip`/`restart` are exposed
+ * through `controllerRef`. The panel and copy are customizable via
+ * `slots`/`slotProps`.
+ */
+export function TextPanel({
+  content,
+  speed,
+  instant = false,
+  autoStart,
+  punctuationDelay,
+  onComplete,
+  caret = false,
+  surface = "panel",
+  width = "100%",
+  height = "8rem",
+  style,
+  controllerRef,
+  className,
+  render,
+  ref,
+  slots,
+  slotProps,
+}: TextPanelProps) {
+  const { revealed, typing, skip, restart } = useTypewriter({
+    content,
+    speed: instant ? "instant" : speed,
+    autoStart,
+    punctuationDelay,
+    onComplete,
+  });
+
+  useImperativeHandle(controllerRef, () => ({ skip, restart }), [
+    skip,
+    restart,
+  ]);
+
+  const [PanelSlot, panelProps] = resolveSlot<PanelProps>(
+    slots?.panel,
+    Panel,
+    { surface, className, render, ref },
+    slotProps?.panel
+  );
+  const [TextSlot, textProps] = resolveSlot<TextProps>(
+    slots?.text,
+    Text,
+    { children: revealed },
+    slotProps?.text
+  );
+
+  return (
+    <PanelSlot
+      {...panelProps}
+      data-typing={typing || undefined}
+      style={{
+        boxSizing: "border-box",
+        width,
+        minWidth: "100%",
+        height,
+        overflow: "hidden",
+        ...panelProps.style,
+        ...style,
+      }}
+    >
+      {/* Inner viewport: wraps the copy on x and scrolls it past the fixed frame. */}
+      <div
+        data-textpanel-viewport
+        style={{
+          height: "100%",
+          overflowY: "scroll",
+          overflowWrap: "break-word",
+        }}
+      >
+        <TextSlot {...textProps} />
+        {caret && <span data-typewriter-caret aria-hidden="true" />}
+      </div>
+    </PanelSlot>
+  );
+}

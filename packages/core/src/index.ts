@@ -32,6 +32,13 @@ export {
   type TextTone,
 } from "@/components/text";
 export {
+  TextPanel,
+  type TextPanelProps,
+  type TextPanelHandle,
+  type TextPanelSlots,
+  type TextPanelSlotProps,
+} from "@/components/text-panel";
+export {
   useTypewriter,
   type UseTypewriterOptions,
   type TypewriterController,
