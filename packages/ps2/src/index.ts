@@ -7,6 +7,7 @@ import "@/styles/index.scss";
 export { Button } from "@/components/button";
 export { Panel } from "@/components/panel";
 export { Text } from "@/components/text";
+export { TextPanel } from "@/components/text-panel";
 export type {
   ButtonProps,
   ButtonSize,
@@ -17,4 +18,8 @@ export type {
   PanelSurface,
   TextProps,
   TextTone,
+  TextPanelProps,
+  TextPanelHandle,
+  TextPanelSlots,
+  TextPanelSlotProps,
 } from "@blakedykes/core";

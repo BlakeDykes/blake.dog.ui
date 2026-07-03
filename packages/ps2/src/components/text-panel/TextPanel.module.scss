@@ -1,0 +1,34 @@
+.textPanel {
+  // Thin glowing caret, drawn as its own element so it never collides with the
+  // panel skin's scanline `::before`. Hidden unless the panel is actively
+  // revealing (`[data-typing]`).
+  [data-typewriter-caret] {
+    display: none;
+    width: var(--space-1);
+    height: var(--text-size-medium);
+    margin-left: var(--space-1);
+    background: var(--color-accent-primary);
+    box-shadow: var(--ps2-glow)
+      color-mix(in srgb, var(--color-accent-primary) 60%, transparent);
+    vertical-align: text-bottom;
+  }
+
+  // No duration token fits a caret blink (fast/normal are for UI transitions),
+  // so the ~1s cadence is a literal; motion easing stays tokenized.
+  &[data-typing] [data-typewriter-caret] {
+    display: inline-block;
+    animation: ps2-caret-blink 1s var(--motion-easing) infinite;
+  }
+}
+
+@keyframes ps2-caret-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textPanel[data-typing] [data-typewriter-caret] {
+    animation: none;
+  }
+}
