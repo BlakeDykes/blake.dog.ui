@@ -1,0 +1,20 @@
+# type(scope): description   <- imperative, lowercase, no trailing period, ~50 chars
+#
+# --- body (optional) --- wrap at 72 chars
+# Explain the motivation and contrast with previous behaviour.
+#
+# --- footer (optional) ---
+# BREAKING CHANGE: describe the break   (or put ! before the colon: feat(api)!: ...)
+# Refs: #123
+#
+# ── types (qoomon guide) ──────────────────────────────────────────
+#   feat     new functionality (API or UI)
+#   fix      bug fix to an existing feature
+#   refactor behaviour-preserving rewrite
+#   perf     performance-focused refactor
+#   style    formatting only, no behaviour change
+#   test     add or correct tests
+#   docs     documentation only
+#   build    build tools, dependencies, project version
+#   ops      infra, deploy pipelines, CI/CD, monitoring
+#   chore    misc maintenance (scaffolding, .gitignore, release)
