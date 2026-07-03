@@ -1,5 +1,5 @@
 {
-  "name": "blake-dog-ds",
+  "name": "blake-dog-ui",
   "private": true,
   "type": "module",
   "description": "Game-UI design system organized by console generation: a headless core + per-identity packages (NES, PS2).",
