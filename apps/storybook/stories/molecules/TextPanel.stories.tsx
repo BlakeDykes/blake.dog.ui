@@ -36,6 +36,7 @@ function Scene({
         flexDirection: "column",
         gap: 16,
         alignItems: "flex-start",
+        width: 380,
         background: "var(--color-surface-scene)",
       }}
     >
@@ -61,21 +62,6 @@ export const Default: StoryObj = {
   render: () => (
     <Scene>
       <TextPanel content={PROSE} caret />
-    </Scene>
-  ),
-};
-
-// ---------------------------------------------------------------------------
-
-export const Scrolling: StoryObj = {
-  name: "Fixed size (wrap + scroll)",
-  render: () => (
-    <Scene>
-      {/* Narrow parent: the panel fills its width (min-width: 100%), the copy
-          wraps on x, and — held to its fixed height — scrolls on y. */}
-      <div style={{ width: 380 }}>
-        <TextPanel content={LONG_PROSE} speed="fast" caret />
-      </div>
     </Scene>
   ),
 };
