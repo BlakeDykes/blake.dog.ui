@@ -1,24 +1,19 @@
-import type { Decorator, Preview } from "@storybook/react-vite";
+import type { Preview } from "@storybook/react-vite";
+import type { IndexEntry } from "storybook/internal/types";
+import { withIdentity } from "@/decorators/withIdentity";
+import { withFullScreen } from "@/decorators/withFullScreen";
 
-// The real consumer interface: core ships the cascade + structural + invariants;
-// each identity package ships its tokens + skins. Importing both identity
-// stylesheets here is a demo-only convenience so the toolbar can flip between
-// them — a real game installs just one.
 import "@blakedykes/core/core.css";
 import "@blakedykes/nes/styles.css";
 import "@blakedykes/ps2/styles.css";
 
-// The DS never sets data-identity — the consuming app owns it. In Storybook the
-// toolbar plays that role for the page root; individual stories may also scope
-// data-identity on a wrapper to show identities side by side.
-const withIdentity: Decorator = (Story, context) => {
-  document.documentElement.dataset.identity = String(
-    context.globals.identity ?? "nes"
-  );
-  return <Story />;
+type PreviewWithSort = Omit<Preview, "parameters"> & {
+  parameters?: NonNullable<Preview["parameters"]> & {
+    options?: { storySort?: (a: IndexEntry, b: IndexEntry) => number };
+  };
 };
 
-const preview: Preview = {
+const preview: PreviewWithSort = {
   globalTypes: {
     identity: {
       description: "Console identity (sets data-identity on <html>)",
@@ -31,10 +26,16 @@ const preview: Preview = {
     },
   },
   initialGlobals: { identity: "nes" },
-  decorators: [withIdentity],
+  decorators: [withFullScreen, withIdentity],
   parameters: {
     layout: "fullscreen",
     backgrounds: { disable: true },
+    options: {
+      storySort: (a, b) =>
+        a.title === b.title
+          ? 0
+          : a.title.localeCompare(b.title, undefined, { numeric: true }),
+    },
   },
 };
 

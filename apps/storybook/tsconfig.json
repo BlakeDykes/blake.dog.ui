@@ -9,7 +9,10 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@/*": ["./*"]
+    }
   },
-  "include": ["stories", ".storybook"]
+  "include": ["stories", ".storybook/**/*", "decorators"]
 }

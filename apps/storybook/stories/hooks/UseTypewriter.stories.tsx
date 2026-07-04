@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTypewriter } from "@blakedykes/core";
+import { getKit } from "@/decorators/withIdentity";
 
 /**
  * `useTypewriter` — headless character-reveal hook from `@blakedykes/core`.
@@ -15,8 +16,8 @@ export default meta;
 
 const baseStyle: React.CSSProperties = {
   fontFamily: "monospace",
-  fontSize: 18,
-  minHeight: 80,
+  // fontSize: 18,
+  minHeight: 150,
   display: "flex",
   flexDirection: "column",
   gap: 12,
@@ -30,29 +31,38 @@ const btnStyle: React.CSSProperties = {
   cursor: "pointer",
 };
 
-function StatusBar({ done, typing }: { done: boolean; typing: boolean }) {
+function StatusBar({
+  Component,
+  done,
+  typing,
+}: {
+  Component: React.ElementType;
+  done: boolean;
+  typing: boolean;
+}) {
   const label = done ? "done" : typing ? "typing…" : "idle";
-  return <code style={{ fontSize: 11, opacity: 0.5 }}>{label}</code>;
+  return <Component style={{ fontSize: 8, opacity: 0.5 }}>{label}</Component>;
 }
 
 // ---------------------------------------------------------------------------
 
 export const Default: StoryObj = {
-  render: () => {
+  render: (_, ctx) => {
     const { revealed, done, typing, skip, restart } = useTypewriter({
       content: "Hello, world. This is the typewriter hook.",
     });
+    const { Button, Text } = getKit(ctx);
     return (
       <div style={baseStyle}>
-        <StatusBar done={done} typing={typing} />
-        <span>{revealed}</span>
+        <StatusBar Component={Text} done={done} typing={typing} />
+        <Text>{revealed}</Text>
         <div style={{ display: "flex", gap: 8 }}>
-          <button style={btnStyle} onClick={skip}>
+          <Button style={btnStyle} onClick={skip}>
             Skip
-          </button>
-          <button style={btnStyle} onClick={restart}>
+          </Button>
+          <Button style={btnStyle} onClick={restart}>
             Restart
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -63,7 +73,7 @@ export const Default: StoryObj = {
 
 export const Segments: StoryObj = {
   name: "Segments (NES boot sequence)",
-  render: () => {
+  render: (_, ctx) => {
     const { revealed, done, typing, skip, restart } = useTypewriter({
       content: [
         { text: "SYSTEM READY", speed: "fast" },
@@ -71,17 +81,20 @@ export const Segments: StoryObj = {
         { text: "\n> OK", speed: "slow", delay: 800 },
       ],
     });
+
+    const { Button, Text } = getKit(ctx);
+
     return (
       <div style={baseStyle}>
-        <StatusBar done={done} typing={typing} />
-        <pre style={{ margin: 0 }}>{revealed}</pre>
+        <StatusBar Component={Text} done={done} typing={typing} />
+        <Text style={{ margin: 0 }}>{revealed}</Text>
         <div style={{ display: "flex", gap: 8 }}>
-          <button style={btnStyle} onClick={skip}>
+          <Button style={btnStyle} onClick={skip}>
             Skip
-          </button>
-          <button style={btnStyle} onClick={restart}>
+          </Button>
+          <Button style={btnStyle} onClick={restart}>
             Restart
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -91,18 +104,20 @@ export const Segments: StoryObj = {
 // ---------------------------------------------------------------------------
 
 export const Instant: StoryObj = {
-  render: () => {
+  render: (_, ctx) => {
     const { revealed, done, restart } = useTypewriter({
       content: "Instant mode skips animation entirely.",
       speed: "instant",
     });
+    const { Button, Text } = getKit(ctx);
+
     return (
       <div style={baseStyle}>
-        <StatusBar done={done} typing={false} />
-        <span>{revealed}</span>
-        <button style={btnStyle} onClick={restart}>
+        <StatusBar Component={Text} done={done} typing={false} />
+        <Text>{revealed}</Text>
+        <Button style={btnStyle} onClick={restart}>
           Restart
-        </button>
+        </Button>
       </div>
     );
   },
@@ -112,22 +127,25 @@ export const Instant: StoryObj = {
 
 export const ManualStart: StoryObj = {
   name: "Manual start (autoStart=false)",
-  render: () => {
+  render: (_, ctx) => {
     const { revealed, done, typing, skip, restart } = useTypewriter({
       content: "This only starts when you click Play.",
       autoStart: false,
     });
+
+    const { Button, Text } = getKit(ctx);
+
     return (
       <div style={baseStyle}>
-        <StatusBar done={done} typing={typing} />
-        <span>{revealed || <em style={{ opacity: 0.4 }}>waiting…</em>}</span>
+        <StatusBar Component={Text} done={done} typing={typing} />
+        <Text>{revealed || <em style={{ opacity: 0.4 }}>waiting…</em>}</Text>
         <div style={{ display: "flex", gap: 8 }}>
-          <button style={btnStyle} onClick={restart}>
-            Play
-          </button>
-          <button style={btnStyle} onClick={skip}>
+          <Button style={btnStyle} onClick={skip}>
             Skip
-          </button>
+          </Button>
+          <Button style={btnStyle} onClick={restart}>
+            Play
+          </Button>
         </div>
       </div>
     );
