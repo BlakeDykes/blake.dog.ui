@@ -5,16 +5,13 @@
       "solid": { "$value": "{color.accent}" },
       "solid-hover": { "$value": "{color.accent-hover}" },
       "solid-active": { "$value": "{color.accent-active}" },
-      "ghost-hover": { "$value": "{color.bg-subtle}" },
-      "danger": { "$value": "{color.danger}" },
-      "danger-hover": { "$value": "{color.danger-hover}" }
+      "text-hover": { "$value": "{color.bg-subtle}" }
     },
     "fg": {
       "$type": "color",
       "solid": { "$value": "{color.fg-on-accent}" },
-      "ghost": { "$value": "{color.fg}" },
-      "outline": { "$value": "{color.fg}" },
-      "danger": { "$value": "{color.fg-on-accent}" }
+      "text": { "$value": "{color.fg}" },
+      "outline": { "$value": "{color.fg}" }
     },
     "border": {
       "$type": "color",

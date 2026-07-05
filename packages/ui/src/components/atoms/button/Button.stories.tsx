@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["solid", "outline", "ghost", "danger"],
+      options: ["solid", "outline", "text"],
     },
     size: { control: "select", options: ["sm", "md", "lg"] },
   },
@@ -25,9 +25,7 @@ export const Solid: Story = {};
 
 export const Outline: Story = { args: { variant: "outline" } };
 
-export const Ghost: Story = { args: { variant: "ghost" } };
-
-export const Danger: Story = { args: { variant: "danger" } };
+export const Text: Story = { args: { variant: "text" } };
 
 export const Disabled: Story = { args: { disabled: true } };
 

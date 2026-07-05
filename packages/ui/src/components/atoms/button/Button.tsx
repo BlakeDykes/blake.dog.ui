@@ -2,7 +2,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cx } from "@/utils/cx";
 import styles from "./Button.module.scss";
 
-export type ButtonVariant = "solid" | "outline" | "ghost" | "danger";
+export type ButtonVariant = "solid" | "outline" | "text";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonState extends Record<string, unknown> {

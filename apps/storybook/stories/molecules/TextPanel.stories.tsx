@@ -138,7 +138,7 @@ export const Controls: StoryObj = {
           </Button>
           <Button
             size="sm"
-            variant="ghost"
+            variant="text"
             onClick={() => ref.current?.restart()}
           >
             Restart

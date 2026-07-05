@@ -25,5 +25,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Ghost: Story = { args: { variant: "ghost" } };
+export const Text: Story = { args: { variant: "text" } };
 export const Large: Story = { args: { size: "lg", children: "Continue" } };

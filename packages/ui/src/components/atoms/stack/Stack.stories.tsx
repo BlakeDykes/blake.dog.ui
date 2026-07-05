@@ -34,7 +34,7 @@ export const Row: Story = {
     <Stack {...args}>
       <Button>One</Button>
       <Button variant="outline">Two</Button>
-      <Button variant="ghost">Three</Button>
+      <Button variant="text">Three</Button>
     </Stack>
   ),
 };
@@ -45,7 +45,7 @@ export const Column: Story = {
     <Stack {...args}>
       <Button>One</Button>
       <Button variant="outline">Two</Button>
-      <Button variant="ghost">Three</Button>
+      <Button variant="text">Three</Button>
     </Stack>
   ),
 };

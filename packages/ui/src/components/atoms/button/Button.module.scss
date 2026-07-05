@@ -52,25 +52,17 @@
     @include button-variant(
       var(--button-fg-outline),
       transparent,
-      var(--button-bg-ghost-hover)
+      var(--button-bg-text-hover)
     );
 
     border-color: var(--button-border-outline);
   }
 
-  &[data-variant="ghost"] {
+  &[data-variant="text"] {
     @include button-variant(
-      var(--button-fg-ghost),
+      var(--button-fg-text),
       transparent,
-      var(--button-bg-ghost-hover)
-    );
-  }
-
-  &[data-variant="danger"] {
-    @include button-variant(
-      var(--button-fg-danger),
-      var(--button-bg-danger),
-      var(--button-bg-danger-hover)
+      var(--button-bg-text-hover)
     );
   }
 }

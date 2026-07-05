@@ -10,7 +10,7 @@ import type { ButtonProps } from "@blakedykes/core";
 export const buttonArgTypes: Partial<ArgTypes<ButtonProps>> = {
   variant: {
     control: "inline-radio",
-    options: ["solid", "outline", "ghost", "danger"],
+    options: ["solid", "outline", "text"],
     description:
       "Visual style; maps to `data-variant` for the skin to select on.",
     table: { category: "Appearance", defaultValue: { summary: "solid" } },
