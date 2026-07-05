@@ -14,6 +14,10 @@ type PreviewWithSort = Omit<Preview, "parameters"> & {
 };
 
 const preview: PreviewWithSort = {
+  // Generate an autodocs Docs page per component. Without this tag no Docs page
+  // exists, and the SB9 Controls panel only renders Name + Control (no
+  // Description column) — so hand-authored argType descriptions never surface.
+  tags: ["autodocs"],
   globalTypes: {
     identity: {
       description: "Console identity (sets data-identity on <html>)",
