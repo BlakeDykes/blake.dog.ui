@@ -28,7 +28,7 @@ function Demo({ kit, label }: { kit: Kit; label: string }) {
       </div>
       <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
         <Button>Confirm</Button>
-        <Button variant="ghost">Cancel</Button>
+        <Button variant="text">Cancel</Button>
       </div>
       <div style={{ marginTop: 12 }}>
         <Panel surface="raised" style={{ display: "inline-block" }}>
