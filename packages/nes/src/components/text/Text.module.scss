@@ -3,7 +3,6 @@
 .text {
   color: var(--color-text-primary);
   font-family: var(--font-family-display);
-  line-height: 1.6;
   letter-spacing: 1px;
   text-transform: uppercase;
   image-rendering: pixelated;
@@ -17,25 +16,39 @@
     color: var(--color-text-accent);
   }
 
-  font-size: var(--text-size-small);
+  font-size: var(--text-size, var(--text-size-md));
+  line-height: var(--line-height, var(--line-height-md));
 
-  &[data-size="small"] {
-    font-size: var(--text-size-small);
+  @include data(size, xs) {
+    --text-size: var(--text-size-xs);
+    --line-height: var(--line-height-xs);
   }
 
-  &[data-size="medium"] {
-    font-size: var(--text-size-medium);
+  @include data(size, sm) {
+    --text-size: var(--text-size-sm);
+    --line-height: var(--line-height-sm);
   }
 
-  &[data-size="large"] {
-    font-size: var(--text-size-large);
+  @include data(size, md) {
+    --text-size: var(--text-size-md);
+    --line-height: var(--line-height-md);
   }
 
-  &[data-shadow="shadow"] {
+  @include data(size, lg) {
+    --text-size: var(--text-size-lg);
+    --line-height: var(--line-height-lg);
+  }
+
+  @include data(size, xl) {
+    font-size: var(--text-size-xl);
+    --line-height: var(--line-height-xl);
+  }
+
+  @include data(shadow, shadow) {
     @include text-shadow;
   }
 
-  &[data-shadow="outline"] {
+  @include data(shadow, outline) {
     @include text-outline;
   }
 }

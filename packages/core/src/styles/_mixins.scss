@@ -19,3 +19,9 @@
     0 #{$yOffset} #{$blurRadius} #{$color},
     0 calc(-1 * #{$yOffset}) #{$blurRadius} #{$color};
 }
+
+@mixin data($attribute, $val) {
+  &[data-#{$attribute}="#{$val}"] {
+    @content;
+  }
+}

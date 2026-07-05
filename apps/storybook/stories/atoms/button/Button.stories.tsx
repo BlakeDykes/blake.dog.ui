@@ -25,5 +25,47 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Text: Story = { args: { variant: "text" } };
-export const Large: Story = { args: { size: "lg", children: "Continue" } };
+
+export const Variants: Story = {
+  render: (props, ctx) => {
+    const { Button } = getKit(ctx);
+    return (
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+        <Button {...props} variant="solid">
+          Button(solid)
+        </Button>
+        <Button {...props} variant="outline">
+          Button(outline)
+        </Button>
+        <Button {...props} variant="text">
+          Button(text)
+        </Button>
+      </div>
+    );
+  },
+};
+
+export const Sizes: Story = {
+  render: (props, ctx) => {
+    const { Button } = getKit(ctx);
+    return (
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+        <Button {...props} size="xs">
+          Button(xs)
+        </Button>
+        <Button {...props} size="sm">
+          Button(sm)
+        </Button>
+        <Button {...props} size="md">
+          Button(md)
+        </Button>
+        <Button {...props} size="lg">
+          Button(lg)
+        </Button>
+        <Button {...props} size="xl">
+          Button(xl)
+        </Button>
+      </div>
+    );
+  },
+};

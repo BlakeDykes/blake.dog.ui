@@ -4,7 +4,7 @@
  * (`#000000` / zeros); the shared token build only reads the *names* to assert
  * identities against. Source of truth for `tokens/contract.json`.
  */
-import { color, dimension, group } from "../../../build/tokens-dsl.ts";
+import { color, dimension, group, number } from "../../../build/tokens-dsl.ts";
 
 export const contract = {
   _comment:
@@ -35,9 +35,11 @@ export const contract = {
   }),
   text: group({
     size: dimension({
-      small: "12px",
-      medium: "16px",
-      large: "24px",
+      xs: "10px",
+      sm: "12px",
+      md: "16px",
+      lg: "24px",
+      xl: "32px",
     }),
     shadow: group({
       offset: {
@@ -46,6 +48,13 @@ export const contract = {
       },
       blur: "0px",
     }),
+  }),
+  "line-height": number({
+    xs: 1.1,
+    sm: 1.2,
+    md: 1.3,
+    lg: 1.4,
+    xl: 1.5,
   }),
   border: group({
     width: dimension({

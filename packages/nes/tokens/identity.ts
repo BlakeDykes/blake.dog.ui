@@ -3,7 +3,13 @@
  * contract, referencing the palette pool (kept as `var()` aliases by the build).
  * Source of truth for `tokens/identity.json`.
  */
-import { color, dimension, group, refFrom } from "../../../build/tokens-dsl.ts";
+import {
+  color,
+  dimension,
+  group,
+  number,
+  refFrom,
+} from "../../../build/tokens-dsl.ts";
 import { primitives } from "./primitives.ts";
 
 const ref = refFrom(primitives);
@@ -34,8 +40,15 @@ export const identity = {
     },
   }),
   text: group({
-    size: { small: "12px", medium: "16px", large: "24px" },
+    size: { xs: "10", sm: "12px", md: "16px", lg: "24px", xl: "32px" },
     shadow: { offset: { x: "2px", y: "2px" }, blur: "0px" },
+  }),
+  "line-height": number({
+    xs: 1.1,
+    sm: 1.2,
+    md: 1.3,
+    lg: 1.4,
+    xl: 1.5,
   }),
   border: group({
     width: { top: "3px", right: "3px", bottom: "3px", left: "3px" },

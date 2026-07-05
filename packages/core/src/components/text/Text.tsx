@@ -1,10 +1,11 @@
+import type { Sizes } from "@/types/system";
 import { useRender } from "@base-ui/react/use-render";
 
 export type TextTone = "primary" | "display" | "accent";
 
 export type TextShadow = "shadow" | "outline" | false | undefined;
 
-export type TextSize = "small" | "medium" | "large";
+export type TextSize = Sizes;
 
 export interface TextState extends Record<string, unknown> {
   tone: TextTone;
@@ -23,7 +24,7 @@ export interface TextProps extends useRender.ComponentProps<"span", TextState> {
  */
 export function Text({
   tone = "primary",
-  size = "small",
+  size,
   shadow = false,
   className,
   render,
