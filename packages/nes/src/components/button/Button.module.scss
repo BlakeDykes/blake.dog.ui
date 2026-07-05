@@ -5,20 +5,21 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
   border: 3px solid var(--border-frame);
   border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
   background: var(--color-surface-panel);
   color: var(--color-text-primary);
   font-family: var(--font-family-display);
-  font-size: var(--text-size-small);
+  font-size: var(--text-size-sm);
   line-height: 1;
   letter-spacing: 1px;
   text-transform: uppercase;
   image-rendering: pixelated;
   cursor: pointer;
 
-  &[data-variant="solid"] {
+  // variants
+  @include data(variant, solid) {
     background: var(--color-accent-primary);
 
     @include border-with-pixel-corners;
@@ -32,9 +33,46 @@
     }
   }
 
-  &[data-variant="text"] {
+  @include data(variant, outline) {
+    @include border-with-pixel-corners;
+
+    background: transparent;
+  }
+
+  @include data(variant, text) {
     border-color: transparent;
     background: transparent;
+  }
+
+  // sizes
+  @include data(size, xs) {
+    padding: var(--space-1) var(--space-2);
+    --text-size: var(--text-size-xs);
+    --line-height: var(--line-height-xs);
+  }
+
+  @include data(size, sm) {
+    padding: var(--space-1) var(--space-2);
+    --text-size: var(--text-size-sm);
+    --line-height: var(--line-height-sm);
+  }
+
+  @include data(size, md) {
+    padding: var(--space-1) var(--space-2);
+    --text-size: var(--text-size-md);
+    --line-height: var(--line-height-md);
+  }
+
+  @include data(size, lg) {
+    padding: var(--space-1) var(--space-2);
+    --text-size: var(--text-size-lg);
+    --line-height: var(--line-height-lg);
+  }
+
+  @include data(size, xl) {
+    padding: var(--space-1) var(--space-2);
+    --text-size: var(--text-size-xl);
+    --line-height: var(--line-height-xl);
   }
 
   &:focus-visible {

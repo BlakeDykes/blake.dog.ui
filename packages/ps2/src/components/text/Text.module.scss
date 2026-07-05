@@ -21,18 +21,18 @@
     color: var(--color-text-accent);
   }
 
-  font-size: var(--text-size-small);
+  font-size: var(--text-size-sm);
 
   &[data-size="small"] {
-    font-size: var(--text-size-small);
+    font-size: var(--text-size-sm);
   }
 
   &[data-size="medium"] {
-    font-size: var(--text-size-medium);
+    font-size: var(--text-size-md);
   }
 
   &[data-size="large"] {
-    font-size: var(--text-size-large);
+    font-size: var(--text-size-lg);
   }
 
   &[data-shadow="shadow"] {

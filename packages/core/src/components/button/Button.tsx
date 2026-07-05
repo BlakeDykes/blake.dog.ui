@@ -2,9 +2,10 @@ import type { ElementType } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { Text, type TextProps } from "@/components/text";
 import { resolveSlot } from "@/utils/slots";
+import type { Sizes } from "@/types/system";
 
 export type ButtonVariant = "solid" | "outline" | "text";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = Sizes;
 
 export interface ButtonState extends Record<string, unknown> {
   variant: ButtonVariant;
