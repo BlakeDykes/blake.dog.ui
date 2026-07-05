@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["build/tokens-dsl.ts", "packages/*/tokens/src/**/*.ts"]
+  "include": ["build/tokens-dsl.ts", "packages/*/tokens/**/*.ts"]
 }

@@ -6,8 +6,8 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { emitAll } from "../../../build/emit-tokens.ts";
-import { primitives } from "../tokens/src/primitives.ts";
-import { identity } from "../tokens/src/identity.ts";
+import { primitives } from "../tokens/primitives.ts";
+import { identity } from "../tokens/identity.ts";
 
 const tokens = path.join(import.meta.dirname, "..", "tokens");
 const out = (file: string) => path.join(tokens, file);
