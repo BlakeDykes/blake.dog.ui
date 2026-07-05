@@ -1,0 +1,16 @@
+{
+  "//": "Type-checks the token authoring surface: the DSL + every package's tokens/src/*.ts. A wrong ref() path (e.g. a mistyped {color.blue.700}) is a compile error here. Run via `pnpm typecheck:tokens`. Excludes the Node-side codegen/emitter so no @types/node is required.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["build/tokens-dsl.ts", "packages/*/tokens/**/*.ts"]
+}

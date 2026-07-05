@@ -24,6 +24,10 @@ jobs:
 
       - run: pnpm lint:style
 
+      # Type-check the token authoring DSL + every package's tokens/src/*.ts —
+      # a mistyped ref() path fails here before the build runs.
+      - run: pnpm typecheck:tokens
+
       # `pnpm -r build` builds every package in dependency order
       # (core -> nes/ps2 -> storybook); each runs its own tokens build +
       # tsc --noEmit + vite, so this also covers token generation,

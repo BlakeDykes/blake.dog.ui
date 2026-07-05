@@ -8,6 +8,7 @@
     "build": "pnpm -r build",
     "dev": "pnpm -r build && pnpm -r --parallel dev",
     "typecheck": "pnpm -r --if-present typecheck",
+    "typecheck:tokens": "tsc -p tsconfig.tokens.json",
     "lint:style": "pnpm -r --if-present lint:style",
     "storybook": "pnpm --filter @blakedykes/storybook storybook",
     "build-storybook": "pnpm --filter @blakedykes/storybook build-storybook",
