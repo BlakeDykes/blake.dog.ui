@@ -10,6 +10,8 @@ export const withFullScreen: Decorator = (Story, context) => {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        gap: 16,
+        flexWrap: "wrap",
       }}
     >
       <Story />
