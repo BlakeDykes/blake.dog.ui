@@ -23,6 +23,11 @@ const config: StorybookConfig = {
   },
   async viteFinal(config) {
     const { mergeConfig } = await import("vite");
+    // Regenerate every package's _tokens.scss from its TS token sources on start
+    // and on edit, so `pnpm storybook` alone gives token HMR (no separate
+    // `vite build --watch`). Dynamic import mirrors the mergeConfig import above.
+    const { storybookTokensPlugin } =
+      await import("../../../build/vite-tokens.mjs");
     // `import.meta.url` must be read here, not at module scope: esbuild-register
     // mishandles top-level `import.meta` and throws "require is not defined".
     const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -63,7 +68,10 @@ const config: StorybookConfig = {
     };
 
     return mergeConfig(config, {
-      plugins: [importerRelativeAtAlias()],
+      plugins: [
+        importerRelativeAtAlias(),
+        storybookTokensPlugin({ packagesDir }),
+      ],
       // Resolve the packages from source (not dist) so react-docgen can read
       // their types; keeps HMR live off the real component/token sources.
       resolve: {
