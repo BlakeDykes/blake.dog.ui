@@ -14,14 +14,14 @@ import { generateTokens, tokenSrc } from "./tokens-codegen.ts";
 
 const pkg = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const corePkg = path.resolve(pkg, "../core");
-const token = (file) => path.join(pkg, "tokens", file);
+const token = (file) => path.join(pkg, "tokens", "generated", file);
 
 // TS token sources whose edits should regenerate the JSON + _tokens.scss
 // (watched in dev). The core contract JSON is included because the identity
 // build asserts against it (core regenerates it from its own TS source).
 export const tokenSources = [
   ...tokenSrc,
-  path.join(corePkg, "tokens/contract.json"),
+  path.join(corePkg, "tokens/generated/contract.json"),
 ];
 
 export async function buildTokens({ throwOnError = false } = {}) {
@@ -41,7 +41,7 @@ export async function buildTokens({ throwOnError = false } = {}) {
     ],
     assert: {
       identityKeepsRefs: true,
-      contractFrom: path.join(corePkg, "tokens/contract.json"),
+      contractFrom: path.join(corePkg, "tokens/generated/contract.json"),
     },
   });
 }

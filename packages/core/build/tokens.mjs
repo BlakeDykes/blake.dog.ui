@@ -4,7 +4,7 @@
  *   @layer invariants   floors no identity/brand may override (reduced-motion today)
  *
  * Core ships NO contract values — installing an identity package populates the
- * contract under [data-identity]. tokens/contract.json is the manifest the
+ * contract under [data-identity]. tokens/generated/contract.json is the manifest the
  * identity builds assert against (see build/tokens.mjs at the repo root).
  */
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -13,7 +13,7 @@ import { buildLayeredTokens } from "../../../build/tokens.mjs";
 import { generateTokens, tokenSrc } from "./tokens-codegen.ts";
 
 const pkg = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const token = (file) => path.join(pkg, "tokens", file);
+const token = (file) => path.join(pkg, "tokens", "generated", file);
 
 // TS token sources whose edits should regenerate the JSON + _tokens.scss
 // (watched in dev). The `.ts` under tokens/src/ are the source of truth; the
