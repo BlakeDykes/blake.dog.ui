@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTypewriter } from "@blakedykes/core";
 import { getKit } from "@/decorators/withIdentity";
+import { StatusText, type StatusTextProps } from "../_helpers/components";
 
 /**
  * `useTypewriter` — headless character-reveal hook from `@blakedykes/core`.
@@ -31,18 +32,9 @@ const btnStyle: React.CSSProperties = {
   cursor: "pointer",
 };
 
-function StatusBar({
-  Component,
-  done,
-  typing,
-}: {
-  Component: React.ElementType;
-  done: boolean;
-  typing: boolean;
-}) {
-  const label = done ? "done" : typing ? "typing…" : "idle";
-  return <Component style={{ fontSize: 8, opacity: 0.5 }}>{label}</Component>;
-}
+const statusProps: Omit<StatusTextProps, "Component" | "done" | "active"> = {
+  activeLabel: "typing...",
+};
 
 // ---------------------------------------------------------------------------
 
@@ -54,7 +46,12 @@ export const Default: StoryObj = {
     const { Button, Text } = getKit(ctx);
     return (
       <div style={baseStyle}>
-        <StatusBar Component={Text} done={done} typing={typing} />
+        <StatusText
+          {...statusProps}
+          Component={Text}
+          done={done}
+          active={typing}
+        />
         <Text>{revealed}</Text>
         <div style={{ display: "flex", gap: 8 }}>
           <Button style={btnStyle} onClick={skip}>
@@ -86,7 +83,12 @@ export const Segments: StoryObj = {
 
     return (
       <div style={baseStyle}>
-        <StatusBar Component={Text} done={done} typing={typing} />
+        <StatusText
+          {...statusProps}
+          Component={Text}
+          done={done}
+          active={typing}
+        />
         <Text style={{ margin: 0 }}>{revealed}</Text>
         <div style={{ display: "flex", gap: 8 }}>
           <Button style={btnStyle} onClick={skip}>
@@ -113,7 +115,12 @@ export const Instant: StoryObj = {
 
     return (
       <div style={baseStyle}>
-        <StatusBar Component={Text} done={done} typing={false} />
+        <StatusText
+          {...statusProps}
+          Component={Text}
+          done={done}
+          active={false}
+        />
         <Text>{revealed}</Text>
         <Button style={btnStyle} onClick={restart}>
           Restart
@@ -137,7 +144,12 @@ export const ManualStart: StoryObj = {
 
     return (
       <div style={baseStyle}>
-        <StatusBar Component={Text} done={done} typing={typing} />
+        <StatusText
+          {...statusProps}
+          Component={Text}
+          done={done}
+          active={typing}
+        />
         <Text>{revealed || <em style={{ opacity: 0.4 }}>waiting…</em>}</Text>
         <div style={{ display: "flex", gap: 8 }}>
           <Button style={btnStyle} onClick={skip}>

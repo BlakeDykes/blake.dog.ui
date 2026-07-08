@@ -8,6 +8,9 @@ import {
   type TypewriterSpeed,
 } from "@/hooks";
 import { resolveSlot } from "@/utils/slots";
+import { ScrollArea } from "@base-ui/react";
+import { cx } from "@/utils/cx";
+import coreStyles from "./TextPanel.module.scss";
 
 /** Imperative controls exposed via `controllerRef`. */
 export interface TextPanelHandle {
@@ -52,14 +55,12 @@ export interface TextPanelProps {
   /** Surface variant forwarded to the panel slot. */
   surface?: PanelSurface;
   /**
-   * Panel width. Defaults to `"100%"`; the panel always fills at least its
-   * parent's width (`min-width: 100%`) and never grows with the copy.
+   * Panel width. Defaults to `"100%"`;
    */
   width?: CSSProperties["width"];
   /**
    * Fixed panel height — the vertical room the copy grows into. Defaults to
-   * `"8rem"`. The panel does not grow with the copy; once it overflows, the
-   * text viewport scrolls (`overflow-y: scroll`).
+   * `"8rem"`. The panel does not grow with the copy;
    */
   height?: CSSProperties["height"];
   /** Inline style merged onto the panel frame (overrides width/height). */
@@ -138,28 +139,26 @@ export function TextPanel({
     <PanelSlot
       {...panelProps}
       data-typing={typing || undefined}
+      className={cx(coreStyles.textPanel, panelProps.className)}
       style={{
-        boxSizing: "border-box",
-        width,
-        minWidth: "100%",
-        height,
-        overflow: "hidden",
+        "--text-panel-width": width,
+        "--text-panel-height": height,
         ...panelProps.style,
         ...style,
       }}
     >
       {/* Inner viewport: wraps the copy on x and scrolls it past the fixed frame. */}
-      <div
-        data-textpanel-viewport
-        style={{
-          height: "100%",
-          overflowY: "scroll",
-          overflowWrap: "break-word",
-        }}
-      >
-        <TextSlot {...textProps} />
-        {caret && <span data-typewriter-caret aria-hidden="true" />}
-      </div>
+      <ScrollArea.Root style={{ height: "100%" }}>
+        <ScrollArea.Viewport
+          data-textpanel-viewport=""
+          style={{ height: "100%" }}
+        >
+          <ScrollArea.Content style={{ overflowWrap: "break-word" }}>
+            <TextSlot {...textProps} />
+            {caret && <span data-typewriter-caret aria-hidden="true" />}
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+      </ScrollArea.Root>
     </PanelSlot>
   );
 }

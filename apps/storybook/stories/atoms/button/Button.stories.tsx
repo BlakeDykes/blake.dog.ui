@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@blakedykes/core";
 import { getKit } from "@/decorators/withIdentity";
-import { buttonArgTypes } from "./button.argtypes";
+import { buttonArgTypes } from "./button.args";
+import { Flex } from "@/stories/_helpers/components";
 
 /**
  * `Button` skinned by the active identity. `variant`/`size` map to
@@ -30,7 +31,7 @@ export const Variants: Story = {
   render: (props, ctx) => {
     const { Button } = getKit(ctx);
     return (
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+      <Flex>
         <Button {...props} variant="solid">
           Button(solid)
         </Button>
@@ -40,7 +41,7 @@ export const Variants: Story = {
         <Button {...props} variant="text">
           Button(text)
         </Button>
-      </div>
+      </Flex>
     );
   },
 };
@@ -49,7 +50,7 @@ export const Sizes: Story = {
   render: (props, ctx) => {
     const { Button } = getKit(ctx);
     return (
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+      <Flex>
         <Button {...props} size="xs">
           Button(xs)
         </Button>
@@ -65,7 +66,7 @@ export const Sizes: Story = {
         <Button {...props} size="xl">
           Button(xl)
         </Button>
-      </div>
+      </Flex>
     );
   },
 };

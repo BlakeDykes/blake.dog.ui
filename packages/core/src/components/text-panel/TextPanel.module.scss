@@ -1,0 +1,13 @@
+@use "styles/mixins" as *;
+
+.textPanel {
+  box-sizing: border-box;
+  width: var(--text-panel-width, 100%);
+  height: var(--text-panel-height, 100%);
+  overflow: hidden;
+}
+
+.viewport {
+  height: 100%;
+  overflow-wrap: break-word;
+}
