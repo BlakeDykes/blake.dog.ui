@@ -57,8 +57,11 @@ export const ControlRow = ({
 }) => {
   return (
     <Flex style={containerStyle}>
-      {buttonProps.map((props) => (
-        <Button {...props} />
+      {buttonProps.map((props, i) => (
+        <Button
+          key={typeof props.children === "string" ? props.children : i}
+          {...props}
+        />
       ))}
     </Flex>
   );

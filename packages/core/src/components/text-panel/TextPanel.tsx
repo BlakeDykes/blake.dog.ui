@@ -1,5 +1,5 @@
 import type { CSSProperties, ElementType, Ref } from "react";
-import { useImperativeHandle } from "react";
+import { Fragment, useImperativeHandle } from "react";
 import { Panel, type PanelProps, type PanelSurface } from "@/components/panel";
 import { Text, type TextProps } from "@/components/text";
 import {
@@ -109,13 +109,22 @@ export function TextPanel({
   slots,
   slotProps,
 }: TextPanelProps) {
-  const { revealed, typing, skip, restart } = useTypewriter({
+  const { lines, typing, skip, restart } = useTypewriter({
     content,
     speed: instant ? "instant" : speed,
     autoStart,
     punctuationDelay,
     onComplete,
   });
+
+  // Render revealed lines with hard breaks between them so `\n` in content shows
+  // as line breaks in any element — no `white-space: pre`/`<pre>` required.
+  const revealedContent = lines.map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {line}
+    </Fragment>
+  ));
 
   useImperativeHandle(controllerRef, () => ({ skip, restart }), [
     skip,
@@ -131,7 +140,7 @@ export function TextPanel({
   const [TextSlot, textProps] = resolveSlot<TextProps>(
     slots?.text,
     Text,
-    { children: revealed },
+    { children: revealedContent },
     slotProps?.text
   );
 
