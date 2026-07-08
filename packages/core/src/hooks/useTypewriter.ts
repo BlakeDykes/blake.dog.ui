@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { splitNewLines } from "@/utils/string";
+import { useState, useEffect, useMemo, useRef } from "react";
 
 // used along with SPEED_PRESETS to define characters per second
 export type TypewriterSpeed =
@@ -40,7 +41,10 @@ export interface UseTypewriterOptions {
 }
 
 export interface TypewriterController {
+  /** Revealed text so far, flattened (newlines stripped). */
   revealed: string;
+  /** Revealed text split into visual lines — render these joined by `<br />`. */
+  lines: string[];
   done: boolean;
   typing: boolean;
   skip: () => void;
@@ -49,25 +53,27 @@ export interface TypewriterController {
 
 /** Resolve a speed to its per-character timing. "instant" reveals a whole segment at once. */
 const resolveTiming = (
-  s: TypewriterSpeed
+  s?: TypewriterSpeed
 ): { charDelay: number; instant: boolean } => {
-  const cps = typeof s === "number" ? s : SPEED_PRESETS[s];
+  const cps = typeof s === "number" ? s : SPEED_PRESETS[s ?? "default"];
   return cps === Infinity
     ? { charDelay: 0, instant: true }
     : { charDelay: 1000 / cps, instant: false };
 };
 
 interface SegmentOptions {
-  /** inclusive UTF-16 offset into `total` where the segment starts */
+  /** inclusive UTF-16 offset into `total` where the line starts */
   startIdx: number;
-  /** exclusive UTF-16 offset into `total` where the segment ends */
+  /** exclusive UTF-16 offset into `total` where the line ends */
   endIdx: number;
-  /** ms gap between characters within the segment */
+  /** ms gap between characters within the line */
   charDelay: number;
-  /** ms pause before the segment's first character */
+  /** ms pause before the line's first character */
   delay: number;
-  /** when true, the whole segment is revealed in a single step */
+  /** when true, the whole line is revealed in a single step */
   instant: boolean;
+  /** when true, this line begins on a new visual line (a break precedes it) */
+  newLine: boolean;
 }
 
 interface NormedContent {
@@ -75,40 +81,68 @@ interface NormedContent {
   options: ReadonlyArray<SegmentOptions>;
 }
 
+const buildOptions = ({
+  text,
+  startIdx,
+  speed,
+  delay,
+  newLine,
+}: {
+  text: string;
+  startIdx: number;
+  speed?: TypewriterSpeed;
+  delay: number;
+  newLine: boolean;
+}): SegmentOptions => ({
+  startIdx,
+  endIdx: startIdx + text.length,
+  delay,
+  newLine,
+  ...resolveTiming(speed),
+});
+
+/**
+ * Flatten content into a single `total` string (newlines stripped) plus one
+ * `options` entry per visual line. Each `\n` run splits a segment into separate
+ * lines; the break is carried as `newLine` on the following line rather than as a
+ * character in `total`, so the reveal engine indexes only visible characters and
+ * rendering inserts a real `<br />`. A segment's `speed`/`delay` apply to every
+ * line it produces (the leading `delay` fires once, before its first line).
+ */
 const normContent = (
   s: TypewriterContent,
   speed?: TypewriterSpeed
 ): NormedContent => {
   if (!s?.length) return { total: "", options: [] };
 
-  if (typeof s === "string") {
-    return {
-      total: s,
-      options: [
-        {
-          startIdx: 0,
-          endIdx: s.length,
-          delay: 0,
-          ...resolveTiming(speed ?? "default"),
-        },
-      ],
-    };
-  }
-
+  const segments = typeof s === "string" ? [s] : s;
   let total = "";
   const options: SegmentOptions[] = [];
-  for (const seg of s) {
+
+  for (const seg of segments) {
     const text = typeof seg === "string" ? seg : seg.text;
     const segSpeed = typeof seg === "string" ? speed : (seg.speed ?? speed);
-    const delay = typeof seg === "string" ? 0 : (seg.delay ?? 0);
-    const startIdx = total.length;
-    total += text;
-    options.push({
-      startIdx,
-      endIdx: total.length,
-      delay,
-      ...resolveTiming(segSpeed ?? "default"),
-    });
+    const segDelay = typeof seg === "string" ? 0 : (seg.delay ?? 0);
+
+    const lines = splitNewLines(text);
+    let firstLine = true;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      // Empty runs come from a leading/trailing `\n`; the break they imply is
+      // carried by `newLine` on the next real line, so skip the empty option.
+      if (line === "") continue;
+      options.push(
+        buildOptions({
+          text: line,
+          startIdx: total.length,
+          speed: segSpeed,
+          delay: firstLine ? segDelay : 0,
+          newLine: i > 0,
+        })
+      );
+      total += line;
+      firstLine = false;
+    }
   }
 
   return { total, options };
@@ -122,7 +156,7 @@ export const useTypewriter = ({
   onComplete,
 }: UseTypewriterOptions): TypewriterController => {
   const [{ total, options }] = useState(() => normContent(content, speed));
-  // Fully-instant content (every segment "instant", no leading delays) has nothing to
+  // Fully-instant content (every line "instant", no leading delays) has nothing to
   // animate — seed it fully revealed so it paints in the first frame with no empty flash.
   const allInstant =
     options.length > 0 && options.every((o) => o.instant && o.delay === 0);
@@ -137,11 +171,11 @@ export const useTypewriter = ({
   useEffect(() => {
     if (total.length === 0) return;
 
-    // Reveal from `pos` (in segment `optIdx`), then schedule the next step.
+    // Reveal from `pos` (in line `optIdx`), then schedule the next step.
     // `pos` and `optIdx` are threaded through the closure, so no mutable cursors are needed.
     const reveal = (pos: number, optIdx: number) => {
       const cur = options[optIdx];
-      // Instant segments paint in one step; otherwise advance a full code point so
+      // Instant lines paint in one step; otherwise advance a full code point so
       // surrogate pairs are never split mid-reveal.
       const next = cur.instant
         ? cur.endIdx
@@ -155,7 +189,7 @@ export const useTypewriter = ({
         return;
       }
 
-      // Move to the segment that `next` falls into (segments tile `total` contiguously).
+      // Move to the line that `next` falls into (lines tile `total` contiguously).
       let nextOpt = optIdx;
       while (nextOpt < options.length - 1 && next >= options[nextOpt].endIdx)
         nextOpt++;
@@ -175,7 +209,7 @@ export const useTypewriter = ({
       );
     };
 
-    // Kick off from the first character, honouring the first segment's leading delay.
+    // Kick off from the first character, honouring the first line's leading delay.
     const start = () => {
       timerRef.current = window.setTimeout(
         () => reveal(0, 0),
@@ -194,8 +228,26 @@ export const useTypewriter = ({
     return () => window.clearTimeout(timerRef.current);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Project the revealed prefix onto its visual lines: walk the lines that have
+  // started revealing, slicing each to what's currently shown, and break onto a
+  // new entry wherever a line is flagged `newLine`.
+  const lines = useMemo(() => {
+    const out: string[] = [];
+    for (const opt of options) {
+      if (opt.startIdx >= revealed.length) break;
+      const slice = total.slice(
+        opt.startIdx,
+        Math.min(opt.endIdx, revealed.length)
+      );
+      if (out.length === 0 || opt.newLine) out.push(slice);
+      else out[out.length - 1] += slice;
+    }
+    return out;
+  }, [revealed, total, options]);
+
   return {
     revealed,
+    lines,
     done: revealed.length === total.length,
     typing,
     skip: () => {

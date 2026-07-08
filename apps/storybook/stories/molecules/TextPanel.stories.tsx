@@ -1,9 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useRef, useState } from "react";
-import { TextPanel, type TextPanelHandle } from "@blakedykes/core";
+import { useRef } from "react";
+import {
+  TextPanel,
+  type ButtonProps,
+  type TextPanelHandle,
+} from "@blakedykes/core";
 import { getKit } from "@/decorators/withIdentity";
 import { ControlRow, Flex } from "../_helpers/components";
 import { defaultArgs, defaultArgTypes, defaultText } from "./textPanel.args";
+import { disableArgs, getArgKey } from "../_helpers/utils";
 
 /**
  * `TextPanel` — a headless composition of `Panel` + `Text` + the `useTypewriter`
@@ -23,19 +28,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-//     const ref = useRef<TextPanelHandle>(null);
-//     return (
-//       <Scene>
-//         <TextPanel controllerRef={ref} content={PROSE} caret />
-//         <div style={{ display: "flex", gap: 8 }}>
-//           <Button size="sm" onClick={() => ref.current?.skip()}>
-//             Skip
-//           </Button>
-//           <Button
-//             size="sm"
-//             variant="text"
-//             onClick={() => ref.current?.restart()}
-
 export const Default: Story = {
   render: (args, ctx) => {
     const ref = useRef<TextPanelHandle>(null);
@@ -43,22 +35,40 @@ export const Default: Story = {
     return (
       <Flex style={{ flexDirection: "column" }}>
         <TextPanel {...args} controllerRef={ref} />
-        <ControlRow
-          containerStyle={{
-            alignSelf: "flex-end",
-          }}
+        <TextPanelControl
           Button={Button}
-          buttonProps={[
-            {
-              onClick: () => ref.current?.restart(),
-              children: "Restart",
-            },
-            {
-              variant: "outline",
-              onClick: () => ref.current?.skip(),
-              children: "Skip",
-            },
-          ]}
+          handleSkip={() => ref.current?.skip()}
+          handleRestart={() => ref.current?.restart()}
+        />
+      </Flex>
+    );
+  },
+};
+
+export const Segments: Story = {
+  argTypes: {
+    content: {
+      control: "object",
+    },
+  },
+  args: {
+    content: [
+      { text: "SYSTEM READY", speed: "fast" },
+      { text: "\n> LOADING...", speed: "normal", delay: 400 },
+      { text: "\n> OK", speed: "slow", delay: 800 },
+    ],
+  },
+  render: (args, ctx) => {
+    const ref = useRef<TextPanelHandle>(null);
+    const { TextPanel, Button } = getKit(ctx);
+    const key = getArgKey(args);
+    return (
+      <Flex style={{ flexDirection: "column" }}>
+        <TextPanel key={key} {...args} controllerRef={ref} />
+        <TextPanelControl
+          Button={Button}
+          handleSkip={() => ref.current?.skip()}
+          handleRestart={() => ref.current?.restart()}
         />
       </Flex>
     );
@@ -177,3 +187,33 @@ export const Default: Story = {
 //     </div>
 //   ),
 // };
+
+function TextPanelControl({
+  Button,
+  handleSkip,
+  handleRestart,
+}: {
+  Button: React.ComponentType<ButtonProps>;
+  handleSkip?: () => void;
+  handleRestart?: () => void;
+}) {
+  return (
+    <ControlRow
+      containerStyle={{
+        alignSelf: "flex-end",
+      }}
+      Button={Button}
+      buttonProps={[
+        {
+          onClick: handleRestart,
+          children: "Restart",
+        },
+        {
+          variant: "outline",
+          onClick: handleSkip,
+          children: "Skip",
+        },
+      ]}
+    />
+  );
+}
